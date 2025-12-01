@@ -1,25 +1,14 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Link, useNavigate } from "react-router-dom";
-import * as yup from "yup";
 import { toast, ToastContainer } from "react-toastify";
-import type { User } from "../../utils/interfaces/User.tsx";
-import { PLACEHOLDERS } from "../../utils/constants/Placeholder.tsx";
-import { VALIDATION_MESSAGES } from "../../utils/constants/Validations.tsx";
 
-interface LoginFormData {
-  email: string;
-  password: string;
-}
+import type { User } from "@/utils/interfaces/User.tsx";
+import type { LoginFormData } from "@/utils/interfaces/LoginFormData.tsx";
+import { PLACEHOLDERS } from "@/utils/constants/Placeholder.tsx";
+import { VALIDATION_MESSAGES } from "@/utils/constants/Validations.tsx";
+import { LoginSchema } from "@/utils/ValidationSchemas/LoginSchema.tsx";
 
-const schema = yup.object().shape({
-  email: yup
-    .string()
-    .email(VALIDATION_MESSAGES.invalidEmailFormat)
-    .required(VALIDATION_MESSAGES.emailRequired),
-
-  password: yup.string().required(VALIDATION_MESSAGES.passwordRequired),
-});
 
 const Login = () => {
   const navigate = useNavigate();
@@ -28,7 +17,7 @@ const Login = () => {
     handleSubmit,
     formState: { errors, isValid, isSubmitting },
   } = useForm<LoginFormData>({
-    resolver: yupResolver(schema),
+    resolver: yupResolver(LoginSchema),
     mode: "onChange",
   });
 
@@ -46,10 +35,10 @@ const Login = () => {
           localStorage.setItem("loggedInUser", JSON.stringify(user));
           navigate("/dashboard");
         } else {
-          toast.error(VALIDATION_MESSAGES.wrongEmailOrPassword);
+          toast.error(VALIDATION_MESSAGES.WRONG_EMAIL_PASSWORD);
         }
       } else {
-        toast.error(VALIDATION_MESSAGES.wrongEmailOrPassword);
+        toast.error(VALIDATION_MESSAGES.WRONG_EMAIL_PASSWORD);
       }
     } catch (error) {
       toast.error("Login failed");
@@ -72,7 +61,7 @@ const Login = () => {
               type="email"
               {...register("email")}
               className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
-              placeholder={PLACEHOLDERS.email}
+              placeholder={PLACEHOLDERS.EMAIL}
             />
             <p className="text-red-500 text-sm mt-1">{errors.email?.message}</p>
           </div>
@@ -84,7 +73,7 @@ const Login = () => {
               type="password"
               {...register("password")}
               className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
-              placeholder={PLACEHOLDERS.password}
+              placeholder={PLACEHOLDERS.PASSWORD}
             />
             <p className="text-red-500 text-sm mt-1">
               {errors.password?.message}

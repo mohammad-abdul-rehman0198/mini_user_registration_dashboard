@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
-import Sidebar from "../components/Sidebar.tsx";
-import UserInfo from "../components/UserInfo.tsx";
-import Stats from "../components/Stats.tsx";
-import Activity from "../components/Activity.tsx";
 import { useNavigate } from "react-router-dom";
-import type { User } from "../utils/interfaces/User.tsx";
 import { Menu, X } from "lucide-react";
+
+import Sidebar from "@/components/Sidebar.tsx";
+import UserInfo from "@/components/UserInfo.tsx";
+import Stats from "@/components/Stats.tsx";
+import Activity from "@/components/Activity.tsx";
+import type { User } from "@/utils/interfaces/User.tsx";
+
 
 const Dashboard = () => {
   const [user, setUser] = useState<User | null>(null);

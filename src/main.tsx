@@ -1,12 +1,13 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./index.css";
-import App from "./App.tsx";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Login from "./components/auth/Login.tsx";
-import Signup from "./components/auth/Signup.tsx";
-import Dashboard from "./pages/Dashboard.tsx";
-import Setting from "./pages/Setting.tsx";
+
+import Login from "@/components/auth/Login.tsx";
+import Signup from "@/components/auth/Signup.tsx";
+import Dashboard from "@/pages/Dashboard.tsx";
+import Setting from "@/pages/Setting.tsx";
+import "@/index.css";
+import App from "@/App.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

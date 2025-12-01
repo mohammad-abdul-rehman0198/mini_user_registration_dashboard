@@ -1,7 +1,8 @@
-import Sidebar from "../components/Sidebar.tsx";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+
+import Sidebar from "@/components/Sidebar.tsx";
 
 const Setting = () => {
   const navigate = useNavigate();

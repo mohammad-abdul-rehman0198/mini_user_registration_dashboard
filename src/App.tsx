@@ -1,11 +1,7 @@
-import Signup from "./components/auth/Signup";
+import Signup from "@/components/auth/Signup";
 
 function App() {
-  return (
-    <>
-      <Signup />
-    </>
-  );
+  return <Signup />;
 }
 
 export default App;

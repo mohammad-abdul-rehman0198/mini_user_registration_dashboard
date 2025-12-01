@@ -1,31 +1,12 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import * as yup from "yup";
 import { toast, ToastContainer } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
-import type { User } from "../../utils/interfaces/User.tsx";
-import { PLACEHOLDERS } from "../../utils/constants/Placeholder.tsx";
-import { VALIDATION_MESSAGES } from "../../utils/constants/Validations.tsx";
 
-const schema = yup.object().shape({
-  name: yup.string().required(VALIDATION_MESSAGES.nameRequired),
-
-  email: yup
-    .string()
-    .email(VALIDATION_MESSAGES.invalidEmailFormat)
-    .required(VALIDATION_MESSAGES.emailRequired),
-
-  password: yup
-    .string()
-    .min(6, "Password must be at least 6 characters")
-    .required(VALIDATION_MESSAGES.passwordRequired),
-
-  confirmPassword: yup
-    .string()
-    .oneOf([yup.ref("password")], "Passwords must match")
-    .required(VALIDATION_MESSAGES.confirmPasswordRequired),
-});
+import type { User } from "@/utils/interfaces/User.tsx";
+import { PLACEHOLDERS } from "@/utils/constants/Placeholder.tsx";
+import { SignupSchema } from "@/utils/ValidationSchemas/SignupSchema.tsx";
 
 const Signup = () => {
   const navigate = useNavigate();
@@ -34,7 +15,7 @@ const Signup = () => {
     handleSubmit,
     formState: { errors, isValid, isSubmitting },
   } = useForm<User>({
-    resolver: yupResolver(schema),
+    resolver: yupResolver(SignupSchema),
     mode: "onChange",
   });
 
@@ -65,7 +46,7 @@ const Signup = () => {
           <input
             {...register("name")}
             className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
-            placeholder={PLACEHOLDERS.name}
+            placeholder={PLACEHOLDERS.NAME}
           />
           <p className="text-red-500 text-sm mt-1">{errors.name?.message}</p>
         </div>
@@ -76,7 +57,7 @@ const Signup = () => {
           <input
             {...register("email")}
             className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
-            placeholder={PLACEHOLDERS.email}
+            placeholder={PLACEHOLDERS.EMAIL}
           />
           <p className="text-red-500 text-sm mt-1">{errors.email?.message}</p>
         </div>
@@ -88,7 +69,7 @@ const Signup = () => {
             type="password"
             {...register("password")}
             className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
-            placeholder={PLACEHOLDERS.password}
+            placeholder={PLACEHOLDERS.PASSWORD}
           />
           <p className="text-red-500 text-sm mt-1">
             {errors.password?.message}
@@ -102,7 +83,7 @@ const Signup = () => {
             type="password"
             {...register("confirmPassword")}
             className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
-            placeholder={PLACEHOLDERS.confirmPassword}
+            placeholder={PLACEHOLDERS.CONFIRM_PASSWORD}
           />
           <p className="text-red-500 text-sm mt-1">
             {errors.confirmPassword?.message}

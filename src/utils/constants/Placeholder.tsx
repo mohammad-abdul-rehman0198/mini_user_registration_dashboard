@@ -4,17 +4,17 @@ const placeholderPassword = "Enter password";
 const placeholderConfirmPassword = "Re-enter password";
 
 interface Placeholders {
-  name: string;
-  email: string;
-  password: string;
-  confirmPassword: string;
+  NAME: string;
+  EMAIL: string;
+  PASSWORD: string;
+  CONFIRM_PASSWORD: string;
 }
 
 const PLACEHOLDERS: Placeholders = {
-  name: placeholderName,
-  email: placeholderEmail,
-  password: placeholderPassword,
-  confirmPassword: placeholderConfirmPassword,
+  NAME: placeholderName,
+  EMAIL: placeholderEmail,
+  PASSWORD: placeholderPassword,
+  CONFIRM_PASSWORD: placeholderConfirmPassword,
 };
 
 export { PLACEHOLDERS };
